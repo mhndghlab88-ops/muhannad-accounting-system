@@ -19,7 +19,6 @@ if DATABASE_URL.startswith("sqlite"):
     )
 else:
     engine = create_engine(DATABASE_URL)
-)
 SessionLocal = sessionmaker(bind=engine)
 Base = declarative_base()
 
