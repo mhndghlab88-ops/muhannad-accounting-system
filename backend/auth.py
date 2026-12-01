@@ -11,7 +11,6 @@ from jose import jwt, JWTError
 
 from .database import SessionLocal, Base
 from .main import Company
-from .main import Company
 
 SECRET_KEY = os.getenv("SECRET_KEY")
 if not SECRET_KEY:
