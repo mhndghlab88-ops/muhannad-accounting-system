@@ -5,7 +5,12 @@ from sqlalchemy import create_engine, Column, Integer, String, ForeignKey, Numer
 from sqlalchemy.orm import declarative_base, sessionmaker
 from decimal import Decimal
 
-DATABASE_URL = "sqlite:///./accounting.db"
+import os
+
+DATABASE_URL = os.getenv(
+    "DATABASE_URL",
+    "sqlite:///./accounting.db"
+)
 
 engine = create_engine(
     DATABASE_URL,
