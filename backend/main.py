@@ -44,9 +44,13 @@ class JournalLine(Base):
     credit = Column(Numeric(18, 2), default=0)
 
 
-Base.metadata.create_all(bind=engine)
+
+from .auth import router as auth_router
 from .auth import router as auth_router
 
+app.include_router(auth_router)
+
+Base.metadata.create_all(bind=engine)
 app.include_router(auth_router)
 
 class CompanyInput(BaseModel):
