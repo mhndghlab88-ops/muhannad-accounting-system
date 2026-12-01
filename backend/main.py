@@ -48,7 +48,7 @@ class Journal(Base):
     __tablename__ = "journals"
     id = Column(Integer, primary_key=True)
     company_id = Column(Integer, ForeignKey("companies.id"))
-    description = Column(String(500))
+    description = Column(String(500)
 
 
 class JournalLine(Base):
