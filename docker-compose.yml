@@ -1,0 +1,10 @@
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: muhannad-accounting-api
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
