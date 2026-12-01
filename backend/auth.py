@@ -22,16 +22,28 @@ if not SECRET_KEY:
 ALGORITHM = "HS256"
 TOKEN_MINUTES = 60
 
-if DATABASE_URL.startswith("sqlite"):
-    engine = create_engine(
-        DATABASE_URL,
-        connect_args={"check_same_thread": False}
-    )
-else:
-    engine = create_engine(DATABASE_URL)
+import os
+from datetime import datetime, timedelta, timezone
 
-SessionLocal = sessionmaker(bind=engine)
-Base = declarative_base()
+from fastapi import APIRouter, HTTPException
+from pydantic import BaseModel, Field
+from sqlalchemy import (
+    Column, Integer, String, ForeignKey, DateTime
+)
+from sqlalchemy.orm import Session
+from passlib.context import CryptContext
+from jose import jwt, JWTError
+
+from .main import engine, SessionLocal, Base
+
+SECRET_KEY = os.getenv("SECRET_KEY")
+if not SECRET_KEY:
+    raise RuntimeError("يجب ضبط SECRET_KEY في متغيرات البيئة")
+
+ALGORITHM = "HS256"
+TOKEN_MINUTES = 60
+
+router = APIRouter(prefix="/auth", tags=["المستخدمون"])
 router = APIRouter(prefix="/auth", tags=["المستخدمون"])
 
 password_context = CryptContext(
