@@ -45,7 +45,9 @@ class JournalLine(Base):
 
 
 Base.metadata.create_all(bind=engine)
+from .auth import router as auth_router
 
+app.include_router(auth_router)
 
 class CompanyInput(BaseModel):
     name: str
