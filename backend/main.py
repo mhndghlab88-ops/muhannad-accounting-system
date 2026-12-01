@@ -1,26 +1,11 @@
 
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-from sqlalchemy import create_engine, Column, Integer, String, ForeignKey, Numeric
-from sqlalchemy.orm import declarative_base, sessionmaker
+from sqlalchemy import Column, Integer, String, ForeignKey, Numeric
 from decimal import Decimal
 
-import os
+from .database import engine, SessionLocal, Base
 
-DATABASE_URL = os.getenv(
-    "DATABASE_URL",
-    "sqlite:///./accounting.db"
-)
-
-if DATABASE_URL.startswith("sqlite"):
-    engine = create_engine(
-        DATABASE_URL,
-        connect_args={"check_same_thread": False}
-    )
-else:
-    engine = create_engine(DATABASE_URL)
-SessionLocal = sessionmaker(bind=engine)
-Base = declarative_base()
 
 app = FastAPI(
     title="نظام مهند غلاب المحاسبي",
