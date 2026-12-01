@@ -12,9 +12,7 @@ from sqlalchemy.orm import declarative_base, sessionmaker
 from passlib.context import CryptContext
 from jose import jwt, JWTError
 
-DATABASE_URL = os.getenv(
-    "DATABASE_URL",
-    "sqlite:///./accounting.db"
+from .main import engine, SessionLocal, Base
 )
 
 SECRET_KEY = os.getenv("SECRET_KEY")
