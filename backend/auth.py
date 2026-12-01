@@ -7,9 +7,8 @@ from fastapi.security import OAuth2PasswordBearer
 from pydantic import BaseModel, Field
 from sqlalchemy import Column, Integer, String, ForeignKey, DateTime
 from passlib.context import CryptContext
-from jose import jwt, JWTError
-
-from .main import SessionLocal, Base, Company
+from jose import jwt, JWTError from .database import SessionLocal, Base
+from .main import Company
 
 SECRET_KEY = os.getenv("SECRET_KEY")
 if not SECRET_KEY:
