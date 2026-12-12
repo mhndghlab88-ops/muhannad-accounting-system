@@ -10,6 +10,8 @@ COPY backend/requirements.txt ./requirements.txt
 
 RUN pip install --no-cache-dir -r requirements.txt
 
+RUN mkdir -p /app/data
+
 COPY backend/ ./backend/
 
 EXPOSE 8000
