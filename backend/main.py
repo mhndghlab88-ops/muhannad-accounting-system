@@ -45,8 +45,9 @@ class JournalLine(Base):
 
 
 
-from .auth import router as auth_router
-
+from .auth import router as auth_router, get_current_user, oauth2_scheme
+def authenticated_user(token: str = Depends(oauth2_scheme)):
+    return get_current_user(token)
 Base.metadata.create_all(bind=engine)
 
 app.include_router(auth_router)
