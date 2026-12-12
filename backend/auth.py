@@ -129,7 +129,7 @@ def register(data: RegisterInput):
             company_id=data.company_id,
             username=data.username,
             password_hash=password_context.hash(data.password),
-            role="employee"
+            role="admin" if db.query(User).filter(User.company_id == data.company_id).count() == 0 else "employee"
         )
 
         db.add(user)
