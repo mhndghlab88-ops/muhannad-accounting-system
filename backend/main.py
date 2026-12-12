@@ -102,7 +102,9 @@ def create_company(data: CompanyInput):
 
 
 @app.post("/accounts")
-def create_account(data: AccountInput):
+def create_account(data: AccountInput, user=Depends(authenticated_user)):
+    if user.company_id != data.company_id:
+        raise HTTPException(403, "ليس لديك صلاحية الوصول إلى هذه الشركة")
     db = SessionLocal()
     try:
         company = db.get(Company, data.company_id)
